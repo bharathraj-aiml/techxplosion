@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-body: #faf9f7;
+    --bg-card: #ffffff;
+    --bg-card-subtle: #f3f1ee;
+    --text-main: #1a1714;
+    --text-muted: #6b6560;
+    --border-color: #e5e1db;
+    --brand-primary: #b8942f;
+    --brand-primary-hover: #a3831f;
+    --brand-primary-glow: rgba(184, 148, 47, 0.15);
+    --accent-crimson: #c42b3f;
+    --accent-crimson-glow: rgba(196, 43, 63, 0.12);
+    --accent-emerald: #1aab87;
+    --accent-emerald-bg: rgba(26, 171, 135, 0.08);
+    --glass-bg: rgba(250, 249, 247, 0.92);
+    --glass-border: rgba(229, 225, 219, 0.9);
+    --badge-bg: rgba(184, 148, 47, 0.08);
+    --badge-text: #8b6f1e;
+    --hero-grid: radial-gradient(rgba(184, 148, 47, 0.08) 1px, transparent 1px);
+    --font-mono: 'JetBrains Mono', monospace;
+    --shimmer-from: rgba(184, 148, 47, 0.0);
+    --shimmer-via: rgba(184, 148, 47, 0.06);
+    --shimmer-to: rgba(184, 148, 47, 0.0);
+  }
+
+  .dark {
+    --bg-body: #06080d;
+    --bg-card: #0d1017;
+    --bg-card-subtle: #131720;
+    --text-main: #e8e6e1;
+    --text-muted: #7a7670;
+    --border-color: #1e2230;
+    --brand-primary: #c9a84c;
+    --brand-primary-hover: #dbb95d;
+    --brand-primary-glow: rgba(201, 168, 76, 0.25);
+    --accent-crimson: #d4364b;
+    --accent-crimson-glow: rgba(212, 54, 75, 0.2);
+    --accent-emerald: #2dd4a8;
+    --accent-emerald-bg: rgba(45, 212, 168, 0.1);
+    --glass-bg: rgba(13, 16, 23, 0.92);
+    --glass-border: rgba(30, 34, 48, 0.85);
+    --badge-bg: rgba(201, 168, 76, 0.1);
+    --badge-text: #d4b85c;
+    --hero-grid: radial-gradient(rgba(201, 168, 76, 0.07) 1px, transparent 1px);
+    --shimmer-from: rgba(201, 168, 76, 0.0);
+    --shimmer-via: rgba(201, 168, 76, 0.08);
+    --shimmer-to: rgba(201, 168, 76, 0.0);
+  }
+
+  body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: 'Outfit', 'JetBrains Mono', sans-serif;
+  }
+
+  code, pre, .font-mono, .counter, .jetbrains-text {
+    font-family: 'JetBrains Mono', monospace !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM MICRO-ANIMATIONS
+   ═══════════════════════════════════════════════════════════════ */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px var(--brand-primary-glow); }
+  50% { box-shadow: 0 0 40px var(--brand-primary-glow), 0 0 60px var(--brand-primary-glow); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg, var(--shimmer-from), var(--shimmer-via), var(--shimmer-to));
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-gradient { 
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite; 
+}
+.animate-fade-up { animation: fade-up 0.6s ease-out forwards; }
+
+/* ═══════════════════════════════════════════════════════════════
+   DYNAMIC BACKGROUND & GLASS
+   ═══════════════════════════════════════════════════════════════ */
+
+.bg-circuit-pattern {
+  background-image: var(--hero-grid);
+  background-size: 32px 32px;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PREMIUM TEXT GRADIENTS
+   ═══════════════════════════════════════════════════════════════ */
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #f0d878 0%, #c9a84c 40%, #a07c1e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-crimson {
+  background: linear-gradient(135deg, #e85d6f 0%, #d4364b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GLOW & BORDER UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
+
+.glow-gold {
+  box-shadow: 0 0 30px var(--brand-primary-glow);
+}
+
+.glow-crimson {
+  box-shadow: 0 0 30px var(--accent-crimson-glow);
+}
+
+.border-glow-gold:hover {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 20px var(--brand-primary-glow);
+}
+
+.premium-gradient-border {
+  position: relative;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.premium-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--brand-primary), transparent 60%);
+  z-index: -1;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.premium-gradient-border:hover::before {
+  opacity: 0.7;
+}
+
+/* Premium card hover lift */
+.card-hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  border-color: var(--brand-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FONT UTILITY
+   ═══════════════════════════════════════════════════════════════ */
+
+.jb-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CUSTOM SCROLLBAR
+   ═══════════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-body);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SMOOTH SCROLL
+   ═══════════════════════════════════════════════════════════════ */
+
+html {
+  scroll-behavior: smooth;
+}
